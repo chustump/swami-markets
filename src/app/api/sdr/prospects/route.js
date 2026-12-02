@@ -37,8 +37,8 @@ the economic buyer, the champion, and the technical evaluator. Prefer real, comm
       : `TARGET SEGMENT: ${segment}
 Generate ${n} high-fit prospect archetypes across this segment.`;
 
-    const prompt = `PRODUCT: ${product || "Swami Markets"}
-WHAT IT DOES: ${pitch || "A prediction-markets oracle for Polymarket & Kalshi."}
+    const prompt = `PRODUCT: ${product || "Synadia"}
+WHAT IT DOES: ${pitch || "Synadia builds NATS — the connectivity fabric for agentic AI, edge, and distributed systems: cryptographic agent identity, secure end-to-end communication, and distributed state from cloud to edge."}
 ${target}
 
 Return ONLY a JSON array (no prose, no backticks). Each object:

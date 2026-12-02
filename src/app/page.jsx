@@ -217,14 +217,14 @@ function reoSearchUrl(q) {
 }
 
 const SEGMENT_PRESETS = [
-  "Crypto & politics prediction-market traders",
-  "Sports-betting & DFS power users",
-  "Fintech & trading-app product teams",
-  "Finance / markets newsletter writers & creators",
-  "Quant & data-driven retail investors",
+  "Teams deploying fleets of AI agents across cloud + edge",
+  "Platform / infra teams coordinating services across clouds",
+  "Connected-vehicle, robotics & IoT edge platforms",
+  "Real-time data & streaming platform teams (Kafka, Pulsar)",
+  "Solace / TIBCO / IBM MQ modernization candidates",
 ];
 const TONES = ["Sharp & confident", "Friendly & casual", "Data-driven & concise", "Playful (Swami voice)"];
-const DEFAULT_PITCH = "Swami Markets is a prediction-markets oracle that analyzes Polymarket & Kalshi to surface best-value bets, cross-platform arbitrage, and an AI 'Ask Swami' that predicts any question with probabilities and reasoning.";
+const DEFAULT_PITCH = "Synadia is the company behind NATS — the connectivity fabric (a 'nervous system') for agentic AI, edge, and distributed systems. One protocol with cryptographic agent identity, secure end-to-end communication, and distributed state from cloud to device, so agents, devices, and services coordinate across trust boundaries without stitching together HTTP.";
 
 function prioCol(p) {
   const s = String(p || "").toLowerCase();
@@ -250,7 +250,7 @@ function CopyBtn({ text, label = "Copy" }) {
 function SDRTab({ mob }) {
   const pad = mob ? "0 16px" : "0";
   const [mode, setMode] = useState("company"); // "company" | "segment"
-  const [product, setProduct] = useState("Swami Markets");
+  const [product, setProduct] = useState("Synadia");
   const [pitch, setPitch] = useState(DEFAULT_PITCH);
   const [segment, setSegment] = useState(SEGMENT_PRESETS[0]);
   const [company, setCompany] = useState("");
@@ -336,7 +336,7 @@ function SDRTab({ mob }) {
         <div style={{ display: "grid", gridTemplateColumns: mob ? "1fr" : "1fr 1fr", gap: 14, marginBottom: 14 }}>
           <div><label style={labelStyle}>Product</label><input value={product} onChange={e => setProduct(e.target.value)} style={inputStyle} /></div>
           {mode === "company"
-            ? <div><label style={labelStyle}>Target Company</label><input value={company} onChange={e => setCompany(e.target.value)} placeholder="e.g. DraftKings, Coinbase, Jane Street" style={inputStyle} /></div>
+            ? <div><label style={labelStyle}>Target Company</label><input value={company} onChange={e => setCompany(e.target.value)} placeholder="e.g. Rivian, McKesson, Replit, Formlabs" style={inputStyle} /></div>
             : <div><label style={labelStyle}>Target Segment</label><input value={segment} onChange={e => setSegment(e.target.value)} list="seg-presets" style={inputStyle} /><datalist id="seg-presets">{SEGMENT_PRESETS.map(s => <option key={s} value={s} />)}</datalist></div>}
         </div>
         <div style={{ marginBottom: 14 }}><label style={labelStyle}>What it does (pitch)</label><textarea value={pitch} onChange={e => setPitch(e.target.value)} rows={2} style={{ ...inputStyle, resize: "vertical", fontFamily: "inherit" }} /></div>
@@ -489,7 +489,7 @@ function gradeCol(g) {
 function CoachTab({ mob }) {
   const pad = mob ? "0 16px" : "0";
   const [mode, setMode] = useState("live");
-  const [context, setContext] = useState("Selling Swami Markets (prediction-markets oracle) to fintech / trading-app teams.");
+  const [context, setContext] = useState("Selling Synadia (NATS — the connectivity fabric for agentic AI & edge) to platform/infra and AI teams; Kafka / Solace / TIBCO / MQ displacement surfaces in discovery.");
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState("");
 

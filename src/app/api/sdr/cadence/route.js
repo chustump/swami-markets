@@ -25,8 +25,8 @@ export async function POST(request) {
       "always tie each touch to a specific observation, and your breakup assumes inaction has " +
       "a cost. Curious over confident, concerned over excited, short over long, no invented facts.";
 
-    const prompt = `PRODUCT: ${product || "Swami Markets"}
-WHAT IT DOES: ${pitch || "A prediction-markets oracle for Polymarket & Kalshi."}
+    const prompt = `PRODUCT: ${product || "Synadia"}
+WHAT IT DOES: ${pitch || "Synadia builds NATS — the connectivity fabric for agentic AI, edge, and distributed systems: cryptographic agent identity, secure end-to-end communication, and distributed state from cloud to edge."}
 TONE: ${tone || "Sharp & confident"}
 
 PROSPECT:
