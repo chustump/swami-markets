@@ -1,5 +1,8 @@
 "use client";
 import { useState, useEffect, useCallback } from "react";
+import dynamic from "next/dynamic";
+
+const SwamiChart = dynamic(() => import("../components/SwamiChart"), { ssr: false, loading: () => <div style={{ padding: 40, textAlign: "center", color: "#636882" }}>🔮 Loading charts…</div> });
 
 /* ══════════════════════════════════════════════════════════════
    INLINE SVG GRAPHICS
@@ -269,7 +272,7 @@ export default function App() {
     } catch (e) { setAskAns("Error: " + e.message); } finally { setAskLd(false); }
   }, [askQ, askLd]);
 
-  const tabs = [{ k: "home", l: "🔮 Home" }, { k: "top5", l: "🔥 Top 5" }, { k: "h2h", l: "⚔️ H2H" }, { k: "ask", l: "💬 Ask" }, { k: "all", l: "📋 All" }];
+  const tabs = [{ k: "home", l: "🔮 Home" }, { k: "top5", l: "🔥 Top 5" }, { k: "chart", l: "📈 Charts" }, { k: "h2h", l: "⚔️ H2H" }, { k: "ask", l: "💬 Ask" }, { k: "all", l: "📋 All" }];
   const allM = [...POLY.map(m => ({ ...m, _p: "poly" })), ...KALSHI.map(m => ({ ...m, _p: "kalshi" }))];
   const pad = mob ? "0 16px" : "0";
 
@@ -451,6 +454,9 @@ export default function App() {
           {askHist.length > 0 && <div><div style={{ fontSize: 11, fontWeight: 700, color: T.muted, letterSpacing: 1, marginBottom: 8 }}>RECENT</div>{askHist.map((h, i) => <div key={i} style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 12px", background: T.card, border: `1px solid ${T.border}`, borderRadius: 8, marginBottom: 4 }}><span style={{ fontSize: 11, fontWeight: 800, color: sCol(h.side), fontFamily: "monospace", minWidth: 65 }}>{h.side}</span><span style={{ fontSize: 11, color: T.muted, minWidth: 32 }}>{h.probability}</span><span style={{ fontSize: 12, color: T.soft, flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{h.q}</span></div>)}</div>}
           {!askPred && !askLd && <div><div style={{ fontSize: 11, color: T.muted, marginBottom: 8 }}>Try asking:</div><div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>{["Will Trump run in 2028?", "Bitcoin $200K by 2027?", "AI replace engineers?", "Lakers NBA title?", "US recession 2027?"].map(s => <button key={s} onClick={() => setAskQ(s)} style={{ background: T.card, border: `1px solid ${T.border}`, borderRadius: 8, padding: "6px 10px", color: T.soft, fontSize: 11, cursor: "pointer" }}>{s}</button>)}</div></div>}
         </div>}
+
+        {/* ═══════════ CHARTS ═══════════ */}
+        {tab === "chart" && <SwamiChart mobile={mob} />}
 
         {/* ═══════════ ALL ═══════════ */}
         {tab === "all" && <div style={{ padding: pad }}>
