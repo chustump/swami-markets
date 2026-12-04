@@ -326,6 +326,7 @@ export default function App() {
             <div style={{ display: "flex", gap: 8, justifyContent: "center", marginTop: 24, flexWrap: "wrap" }}>
               <button onClick={() => setTab("ask")} style={{ background: `linear-gradient(135deg, ${T.orange}, ${T.purple})`, border: "none", borderRadius: 12, padding: "10px 20px", color: "#fff", fontSize: 13, fontWeight: 700, cursor: "pointer" }}>💬 Ask Swami Anything</button>
               <button onClick={() => setTab("h2h")} style={{ background: T.card, border: `1px solid ${T.border}`, borderRadius: 12, padding: "10px 20px", color: T.soft, fontSize: 13, fontWeight: 600, cursor: "pointer" }}>⚔️ Compare Platforms</button>
+              <a href="/callouts" style={{ background: T.card, border: `1px solid ${T.border}`, borderRadius: 12, padding: "10px 20px", color: T.soft, fontSize: 13, fontWeight: 600, cursor: "pointer", textDecoration: "none" }}>📣 Stock Callouts</a>
             </div>
           </div>
 

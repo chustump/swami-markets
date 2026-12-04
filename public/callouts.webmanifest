@@ -1,0 +1,11 @@
+{
+  "name": "Swami Callouts",
+  "short_name": "Callouts",
+  "description": "Stock callouts on live TradingView charts",
+  "start_url": "/callouts",
+  "scope": "/callouts",
+  "display": "standalone",
+  "background_color": "#060710",
+  "theme_color": "#060710",
+  "icons": [{ "src": "/callouts-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

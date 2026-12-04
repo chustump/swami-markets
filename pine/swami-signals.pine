@@ -1,0 +1,96 @@
+//@version=6
+// Swami Signals: Pine Script port of the Swami Signal Engine (src/lib/indicators.js)
+// Educational tool, not financial advice.
+indicator("Swami Signals", overlay = true, max_lines_count = 50, max_labels_count = 200, max_boxes_count = 20)
+
+// ── Inputs ─────────────────────────────────────────────
+sens      = input.float(3.0, "Sensitivity (ATR mult)", minval = 1.0, maxval = 6.0, step = 0.5, tooltip = "Lower = more signals")
+atrLen    = input.int(10, "Trailing stop ATR length", minval = 1)
+fastLen   = input.int(21, "Cloud fast EMA", minval = 1)
+slowLen   = input.int(55, "Cloud slow EMA", minval = 1)
+trendLen  = input.int(200, "Trend EMA", minval = 1)
+showCloud = input.bool(true, "Trend cloud")
+showTrail = input.bool(true, "Trailing stop")
+showTrend = input.bool(false, "200 EMA")
+paint     = input.bool(true, "Trend-coloured candles")
+showTPSL  = input.bool(true, "TP / SL levels")
+showZones = input.bool(true, "Support / resistance zones")
+pivLen    = input.int(8, "Pivot lookback", minval = 2)
+
+cBull  = color.new(#00e5b0, 0)
+cBear  = color.new(#ff5274, 0)
+cMixed = color.new(#a66dff, 0)
+
+// ── Core ───────────────────────────────────────────────
+[stLine, stDirRaw] = ta.supertrend(sens, atrLen)
+dir   = stDirRaw < 0 ? 1 : -1          // 1 bullish, -1 bearish
+fast  = ta.ema(close, fastLen)
+slow  = ta.ema(close, slowLen)
+trend = ta.ema(close, trendLen)
+atr14 = ta.atr(14)
+atrSt = ta.atr(atrLen)
+cloud = fast > slow ? 1 : -1
+regime = cloud == dir ? cloud : 0
+
+buySig  = dir == 1 and dir[1] == -1
+sellSig = dir == -1 and dir[1] == 1
+strongBuy  = buySig and fast > slow and close > trend
+strongSell = sellSig and fast < slow and close < trend
+
+// ── Plots ──────────────────────────────────────────────
+pf = plot(showCloud ? fast : na, "Fast EMA", color.new(cBull, 50), 1)
+ps = plot(showCloud ? slow : na, "Slow EMA", color.new(cBear, 50), 1)
+fill(pf, ps, color = fast > slow ? color.new(cBull, 85) : color.new(cBear, 85), title = "Trend cloud")
+plot(showTrail ? stLine : na, "Trailing stop", dir == 1 ? cBull : cBear, 2, plot.style_linebr)
+plot(showTrend ? trend : na, "Trend EMA", color.new(#ffc84a, 0), 2)
+barcolor(paint ? (regime == 1 ? cBull : regime == -1 ? cBear : cMixed) : na)
+
+plotshape(buySig and not strongBuy, "Buy", shape.labelup, location.belowbar, cBull, text = "BUY", textcolor = color.black, size = size.small)
+plotshape(strongBuy, "Strong buy", shape.labelup, location.belowbar, cBull, text = "BUY+", textcolor = color.black, size = size.normal)
+plotshape(sellSig and not strongSell, "Sell", shape.labeldown, location.abovebar, cBear, text = "SELL", textcolor = color.white, size = size.small)
+plotshape(strongSell, "Strong sell", shape.labeldown, location.abovebar, cBear, text = "SELL+", textcolor = color.white, size = size.normal)
+
+// ── TP / SL for the latest signal ──────────────────────
+var float entry = na
+var float stopL = na
+var int   sigBar = na
+var line[] lvls  = array.new<line>()
+var label[] lbls = array.new<label>()
+
+if buySig or sellSig
+    entry  := close
+    stopL  := buySig ? math.min(stLine, low) - 0.25 * atrSt : math.max(stLine, high) + 0.25 * atrSt
+    sigBar := bar_index
+
+if showTPSL and barstate.islast and not na(entry)
+    for l in lvls
+        line.delete(l)
+    for lb in lbls
+        label.delete(lb)
+    array.clear(lvls)
+    array.clear(lbls)
+    risk = entry - stopL
+    prices = array.from(stopL, entry, entry + risk, entry + 2 * risk, entry + 3 * risk)
+    names  = array.from("SL", "ENTRY", "TP1", "TP2", "TP3")
+    for i = 0 to 4
+        p = array.get(prices, i)
+        col = i == 0 ? cBear : i == 1 ? color.gray : cBull
+        array.push(lvls, line.new(sigBar, p, bar_index + 10, p, color = col, style = i == 1 ? line.style_solid : line.style_dashed, width = 1))
+        array.push(lbls, label.new(bar_index + 10, p, array.get(names, i) + " " + str.tostring(p, format.mintick), style = label.style_label_left, color = color.new(col, 20), textcolor = color.white, size = size.small))
+
+// ── Support / resistance zones from recent pivots ──────
+ph = ta.pivothigh(high, pivLen, pivLen)
+pl = ta.pivotlow(low, pivLen, pivLen)
+var box[] zones = array.new<box>()
+if showZones and (not na(ph) or not na(pl))
+    lvl = not na(ph) ? ph : pl
+    half = atr14 * 0.25
+    col = not na(ph) ? cBear : cBull
+    array.push(zones, box.new(bar_index - pivLen, lvl + half, bar_index + 10, lvl - half, border_color = color.new(col, 50), bgcolor = color.new(col, 88), extend = extend.right))
+    if array.size(zones) > 6
+        box.delete(array.shift(zones))
+
+// ── Alerts ─────────────────────────────────────────────
+alertcondition(buySig, "Swami BUY", "Swami BUY on {{ticker}} at {{close}}")
+alertcondition(sellSig, "Swami SELL", "Swami SELL on {{ticker}} at {{close}}")
+alertcondition(strongBuy or strongSell, "Swami strong signal", "Swami strong signal on {{ticker}} at {{close}}")

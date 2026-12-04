@@ -295,6 +295,7 @@ export default function SwamiChart({ mobile = false }) {
           <span style={{ fontSize: 10, color: C.dim }}>{sens <= 2 ? "scalp" : sens <= 3.5 ? "swing" : "position"}</span>
         </label>
         <button onClick={() => load()} style={chip(false)}>{loading ? "Loading…" : "↻ Refresh"}</button>
+        <a href={`/callouts?s=${encodeURIComponent(symbol)}&tf=${tf === "15m" ? "1h" : tf}`} style={{ ...chip(false, C.blue), textDecoration: "none" }}>📣 View as callout on TradingView</a>
       </div>
       <div style={{ display: "flex", gap: 5, flexWrap: "wrap", marginBottom: 12 }}>
         {LAYERS.map(l => <button key={l.k} onClick={() => setLayers(x => ({ ...x, [l.k]: !x[l.k] }))} style={chip(layers[l.k], C.mixed)}>{layers[l.k] ? "◉" : "○"} {l.l}</button>)}
